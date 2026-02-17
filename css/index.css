@@ -1,0 +1,268 @@
+*,
+*::after,
+*::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --purple-dark:  #0d0015;
+  --purple-mid:   #1a0030;
+  --purple-glow:  #a855f7;
+  --purple-soft:  #c084fc;
+  --purple-pale:  #e9d5ff;
+  --glass-bg:     rgba(168, 85, 247, 0.08);
+  --glass-border: rgba(192, 132, 252, 0.25);
+}
+
+/* ── Base ─────────────────────────────────────── */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Starfield background ─────────────────────── */
+
+/* Pure-CSS starfield: three layers of box-shadow dots at different sizes.
+   Each layer animates upward at a different speed to create parallax depth.
+   No images or JS required — just radial-gradient + box-shadow. */
+
+.night {
+  position: fixed;
+  inset: 0;
+  background:
+    /* subtle purple nebula tint at center */
+    radial-gradient(ellipse 80% 60% at 50% 60%, rgba(88, 28, 135, 0.18) 0%, transparent 70%),
+    #000;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Shared star layer styles */
+.stars {
+  position: absolute;
+  inset: -100% 0 0;           /* tall enough so drift loop is seamless    */
+  width: 100%;
+  /* Height is 200% so the upward drift can loop without a visible jump */
+  height: 200%;
+  animation: drift linear infinite;
+  /* pointer-events: none so it never blocks clicks */
+  pointer-events: none;
+}
+
+/* Small stars — densest, slowest, barely visible */
+.stars--sm {
+  background-image:
+    radial-gradient(1px 1px at  10%  15%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at  25%  40%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at  40%   8%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at  55%  30%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at  70%  55%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at  85%  20%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at   5%  70%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at  18%  85%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at  33%  62%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at  48%  78%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at  63%  90%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at  78%  45%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at  92%  68%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at   3%  35%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at  88%  12%, rgba(255,255,255,0.4) 0%, transparent 100%);
+  background-size: 100% 50%;   /* tile vertically so the loop is seamless */
+  background-repeat: repeat-y;
+  animation-duration: 80s;
+  opacity: 0.6;
+}
+
+/* Medium stars — moderate density, moderate speed */
+.stars--md {
+  background-image:
+    radial-gradient(1.5px 1.5px at  12%  22%, rgba(255,255,255,0.85) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at  30%  55%, rgba(200,150,255,0.70) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at  52%  13%, rgba(255,255,255,0.80) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at  68%  38%, rgba(255,255,255,0.75) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at  80%  72%, rgba(200,150,255,0.70) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at   7%  80%, rgba(255,255,255,0.85) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at  44%  67%, rgba(255,255,255,0.70) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at  95%  50%, rgba(200,150,255,0.75) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at  22%  92%, rgba(255,255,255,0.80) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at  60%  88%, rgba(255,255,255,0.85) 0%, transparent 100%);
+  background-size: 100% 50%;
+  background-repeat: repeat-y;
+  animation-duration: 50s;
+  opacity: 0.8;
+}
+
+/* Large stars — sparse, fastest, most visible; some are purple-tinted */
+.stars--lg {
+  background-image:
+    radial-gradient(2px 2px at  15%  28%, rgba(255,255,255,1.00) 0%, transparent 100%),
+    radial-gradient(2px 2px at  38%  72%, rgba(216,180,254,0.90) 0%, transparent 100%),
+    radial-gradient(2px 2px at  60%  18%, rgba(255,255,255,1.00) 0%, transparent 100%),
+    radial-gradient(2px 2px at  76%  60%, rgba(216,180,254,0.85) 0%, transparent 100%),
+    radial-gradient(2px 2px at  90%  35%, rgba(255,255,255,1.00) 0%, transparent 100%),
+    radial-gradient(2px 2px at   5%  55%, rgba(255,255,255,0.90) 0%, transparent 100%),
+    radial-gradient(2px 2px at  50%  82%, rgba(216,180,254,0.90) 0%, transparent 100%);
+  background-size: 100% 50%;
+  background-repeat: repeat-y;
+  animation-duration: 30s;
+  opacity: 0.9;
+}
+
+/* Vertical drift — moves the layer upward by exactly 50% of its own height,
+   which equals one full tile, producing a seamless loop. */
+@keyframes drift {
+  from { transform: translateY(0); }
+  to   { transform: translateY(50%); }
+}
+
+/* Gentle pulse on the nebula tint — gives the background a "breathing" feel */
+.night::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(139, 92, 246, 0.10) 0%, transparent 70%);
+  animation: pulse 6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1;   }
+}
+
+/* ── Layout ───────────────────────────────────── */
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 2rem;
+  z-index: 1;
+}
+
+/* ── Title text ───────────────────────────────── */
+.title {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  /* Allow wrapping so the title never exceeds the viewport */
+  flex-wrap: wrap;
+  /* clamp(): min 24px → scales with viewport → max 44px.
+     This prevents overflow on narrow screens while staying bold on desktop. */
+  font-size: clamp(24px, 5vw, 44px);
+  /* Letter-spacing also scales to avoid overflow at small sizes */
+  letter-spacing: clamp(2px, 0.6vw, 10px);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  /* Constrain width so multi-line wrapping kicks in before hitting viewport edge */
+  max-width: min(90vw, 900px);
+  padding: 0 1rem;
+  gap: 0 4px;
+  user-select: none;
+}
+
+/* Per-letter fade-in */
+@keyframes letterIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.85); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    filter: blur(0);   }
+}
+.title span {
+  display: inline-block;
+  opacity: 0;
+  animation: letterIn 0.6s ease forwards;
+  animation-delay: var(--delay);
+}
+/* Spaces don't need margin-right anymore; gap handles inter-character spacing */
+.title span.space {
+  /* Narrow the &nbsp; so it acts like a proper word space, not a full character */
+  width: 0.35em;
+}
+
+/* ── Glassmorphism card wrapper ───────────────── */
+.glass-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2.5rem 3rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  animation: cardIn 0.6s ease both;
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── CTA Button ───────────────────────────────── */
+a { text-decoration: none; }
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 2rem;
+  height: 3.5rem;
+  min-width: 13rem;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+.sparkle {
+  fill: #fff;
+  transition: transform 0.3s ease;
+}
+.btn:hover .sparkle {
+  transform: scale(1.3) rotate(15deg);
+}
+
+.text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+/* ── Subtitle / tagline ───────────────────────── */
+.subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-style: italic;
+  font-size: clamp(0.78rem, 1.8vw, 0.95rem);
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 480px) {
+  .glass-card { padding: 2rem 1.5rem; }
+  .btn        { min-width: 11rem; }
+}
